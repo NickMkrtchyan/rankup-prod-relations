@@ -1,0 +1,230 @@
+/*
+ * Styles for the Rankup Product Relations metabox in admin.
+ */
+
+ .rankup-product-relations-metabox {
+    font-size: 13px;
+}
+
+.rankup-product-relations-metabox .description {
+    margin-bottom: 10px;
+}
+
+/* --- Filters and Bulk Actions --- */
+.rankup-product-relations-filters {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.rankup-product-relations-filters input[type="text"],
+.rankup-product-relations-filters select {
+    width: 100%;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+
+.rankup-product-relations-filters .filter-group {
+    margin-bottom: 8px;
+}
+
+.rankup-product-relations-filters .filter-group label {
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+
+.rankup-product-relations-filters .button {
+    margin-top: 5px;
+    margin-right: 5px;
+}
+
+.rankup-product-relations-bulk-actions {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.rankup-product-relations-bulk-actions .button {
+    margin-right: 5px;
+}
+
+
+/* --- List Wrapper (now only for table view) --- */
+.rankup-product-relations-list-wrapper {
+    position: relative; /* For overlay positioning */
+    min-height: 200px; /* So the spinner doesn't jump */
+    border: 1px solid #c3c4c7;
+    padding: 5px;
+    background-color: #fff;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.07);
+    margin-top: 10px;
+    overflow-x: auto; /* For horizontal table scrolling */
+}
+
+/* Loading Overlay & Spinner */
+.rankup-product-relations-loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: opacity 0.3s ease;
+    pointer-events: none; /* Allows clicking through when not visible */
+    opacity: 0; /* Initially hidden */
+}
+
+.rankup-product-relations-loading-overlay.active {
+    opacity: 1; /* Show when active */
+    pointer-events: auto; /* Prevent clicking when active */
+}
+
+.rankup-product-relations-spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* --- Table View Styles --- */
+.rankup-product-relations-table-view .rankup-product-relations-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0; /* No top margin as it's inside wrapper */
+    font-size: 0.9em;
+}
+
+.rankup-product-relations-table-view .rankup-product-relations-table th,
+.rankup-product-relations-table-view .rankup-product-relations-table td {
+    padding: 5px 8px;
+    border: 1px solid #e0e0e0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.rankup-product-relations-table-view .rankup-product-relations-table th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+    color: #555;
+    white-space: nowrap;
+}
+
+/* Sortable headers */
+.rankup-product-relations-table-view .rankup-product-relations-table th.sortable {
+    cursor: pointer;
+    position: relative;
+    padding-right: 20px; /* Make space for sort indicator */
+}
+
+.rankup-product-relations-table-view .rankup-product-relations-table th.sortable .sort-indicator {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    opacity: 0.4;
+}
+
+.rankup-product-relations-table-view .rankup-product-relations-table th.sortable.asc .sort-indicator {
+    border-bottom: 4px solid #333;
+    border-top: none;
+}
+
+.rankup-product-relations-table-view .rankup-product-relations-table th.sortable.desc .sort-indicator {
+    border-top: 4px solid #333;
+    border-bottom: none;
+}
+
+.rankup-product-relations-table-view .rankup-product-relations-table th.sortable:not(.asc):not(.desc) .sort-indicator {
+    border-bottom: 4px solid #333; /* Default unsorted state, show both or a neutral arrow */
+    border-top: 4px solid #333;
+    opacity: 0.2; /* Less prominent when not sorted */
+}
+
+
+.rankup-product-relations-table-view .rankup-product-relations-table-row {
+    transition: background-color 0.1s ease-in-out;
+}
+
+.rankup-product-relations-table-view .rankup-product-relations-table-row:hover {
+    background-color: #f9f9f9;
+}
+
+.rankup-product-relations-table-view .rankup-product-relations-table-row.is-selected {
+    background-color: #e6f7ff;
+    border: 1px solid #91d5ff;
+}
+
+.rankup-product-relations-table-view .rankup-product-relations-table-checkbox-label {
+    display: flex; /* Use flexbox for checkbox centering */
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.rankup-product-relations-table-view .rankup-product-relations-table-checkbox-label input[type="checkbox"] {
+    margin: 0; /* Remove default margins */
+}
+
+.rankup-product-relations-table-view .product-thumbnail {
+    width: 25px;
+    height: 25px;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block; /* Ensure image displays as a block */
+    margin: 0 auto; /* Center the image in the cell */
+}
+
+.rankup-product-relations-table-view .product-name {
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px; /* Limit width for long names */
+}
+
+.rankup-product-relations-table-view .product-category,
+.rankup-product-relations-table-view .product-sku,
+.rankup-product-relations-table-view .product-price {
+    color: #666;
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+/* Pagination styles */
+.rankup-product-relations-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+.rankup-product-relations-pagination .button {
+    margin: 0 5px;
+}
+
+#rankup-product-relations-page-info {
+    font-weight: bold;
+    color: #555;
+}
